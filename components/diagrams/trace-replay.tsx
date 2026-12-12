@@ -372,7 +372,7 @@ export function TraceReplay() {
       tabIndex={0}
       onKeyDown={onKeyDown}
       aria-label="Recorded agent run replay. Use arrow keys, the controls, or the scrubber to move through the run."
-      className="overflow-hidden border border-term-line bg-term text-term-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      className="scroll-mt-14 overflow-hidden border border-term-line bg-term text-term-fg xl:scroll-mt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     >
       {/* header */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-term-line bg-black/30 px-4 py-2.5">

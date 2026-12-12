@@ -3,7 +3,7 @@ export function CitationStack() {
     <div className="grid gap-3 border border-line bg-surface p-4 sm:grid-cols-[0.85fr_auto_1.25fr] sm:items-center sm:p-7">
       <div className="border border-line bg-bg p-4">
         <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-accent-text">Question</span>
-        <p className="mt-2 font-serif text-lg leading-snug">What changed in operating margin?</p>
+        <p className="mt-2 font-display text-lg leading-snug">What changed in operating margin?</p>
       </div>
       <span aria-hidden className="hidden font-mono text-xl text-accent-text sm:block">→</span>
       <div className="grid gap-2">

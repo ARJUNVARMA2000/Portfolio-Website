@@ -27,7 +27,7 @@ export function ForecastAnatomy() {
         <span aria-hidden className="hidden font-mono text-xl text-accent-text lg:block">→</span>
         <div className="border border-accent bg-bg p-5 text-center">
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Ensemble</span>
-          <strong className="mt-2 block font-serif text-2xl font-medium text-ink">XGBoost</strong>
+          <strong className="mt-2 block font-display text-2xl font-medium text-ink">XGBoost</strong>
           <span className="mt-1 block font-mono text-[10px] text-muted">seed-bagged · Platt calibrated</span>
           <div className="mx-auto mt-4 h-px w-12 bg-line" />
           <span className="mt-3 block font-mono text-2xl text-accent-text">63.4%</span>
