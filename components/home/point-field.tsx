@@ -34,27 +34,42 @@ export function PointField() {
     let visible = false;
     let target = 0;
 
-    // Reuse a soft-edged dot instead of rasterizing thousands of paths per frame.
-    const dot = document.createElement("canvas");
-    dot.width = dot.height = 16;
-    const brush = dot.getContext("2d")!;
-    brush.fillStyle = "#144fff";
-    brush.arc(8, 8, 8, 0, Math.PI * 2);
-    brush.fill();
+    // Composite the dots in one reusable frame. Thousands of canvas-to-canvas
+    // copies per frame can keep WebKit from processing taps promptly.
+    let frameBuffer: ImageData;
 
     const draw = () => {
-      const { width, height } = canvas;
-      ctx.clearRect(0, 0, width, height);
+      if (!frameBuffer) return;
+      const { width, height, data } = frameBuffer;
+      data.fill(0);
       sampleSurface(shape, clock.current, tilt.current, (x, y, radius, intensity) => {
         if (intensity < 0.02) return;
         const r = radius * width / 885;
-        ctx.globalAlpha = intensity;
-        ctx.drawImage(dot, x * width - r, y * height - r, r * 2, r * 2);
+        const cx = x * width - 0.5;
+        const cy = y * height - 0.5;
+        const edge = r + 0.5;
+        const right = Math.min(width - 1, cx + edge);
+        const bottom = Math.min(height - 1, cy + edge);
+        const left = Math.max(0, Math.ceil(cx - edge));
+        for (let py = Math.max(0, Math.ceil(cy - edge)); py <= bottom; py++) {
+          const dy = py - cy;
+          for (let px = left; px <= right; px++) {
+            const dx = px - cx;
+            const coverage = edge - Math.sqrt(dx * dx + dy * dy);
+            if (coverage <= 0) continue;
+            const i = (py * width + px) * 4;
+            data[i] = 20;
+            data[i + 1] = 79;
+            data[i + 2] = 255;
+            data[i + 3] += (255 - data[i + 3]) * intensity * Math.min(1, coverage);
+          }
+        }
       });
+      ctx.putImageData(frameBuffer, 0, 0);
     };
 
     const tick = (now: number) => {
-      if (now - last >= 1000 / 24) {
+      if (now - last >= 1000 / 24 && !document.querySelector('[aria-modal="true"]')) {
         clock.current += Math.min(now - last, 64) * 0.00042;
         tilt.current += (target - tilt.current) * 0.1;
         last = now;
@@ -71,9 +86,11 @@ export function PointField() {
       sync();
     });
     const resize = new ResizeObserver(() => {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
       const scale = Math.min(2, window.devicePixelRatio);
       canvas.width = Math.round(canvas.clientWidth * scale);
       canvas.height = Math.round(canvas.clientHeight * scale);
+      frameBuffer = ctx.createImageData(canvas.width, canvas.height);
       draw();
       canvas.style.backgroundImage = "none";
     });
