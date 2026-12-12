@@ -23,7 +23,7 @@ function PagerCard({
         className={`relative block no-underline ${align === "right" ? "sm:text-right" : ""}`}
       >
         <span className="mono-label">{kicker}</span>
-        <span className="mt-1.5 block font-serif text-lg text-ink transition-colors group-hover:text-accent-text">
+        <span className="mt-1.5 block font-display text-xl font-medium tracking-[-0.04em] text-ink transition-colors group-hover:text-accent-text">
           {title}
         </span>
       </Link>
@@ -38,7 +38,7 @@ export function Pager({ slug }: { slug: string }) {
 
   return (
     <nav
-      className="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2"
+      className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2"
       aria-label="Case study navigation"
     >
       {prev ? (
