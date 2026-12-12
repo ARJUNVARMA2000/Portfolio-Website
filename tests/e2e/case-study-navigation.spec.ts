@@ -109,7 +109,7 @@ test.describe("Case-study section navigation", () => {
         terminalAccent: styles.getPropertyValue("--accent-term").trim(),
       };
     });
-    expect(tokens.decorativeAccent).toBe("#d9480f");
+    expect(tokens.decorativeAccent).toBe("#2955ef");
     expect(contrastRatio(tokens.lightAccent, tokens.paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(tokens.lightAccent, tokens.surface)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(tokens.lightAccent, blendHex(tokens.decorativeAccent, tokens.paper, 0.08))).toBeGreaterThanOrEqual(4.5);
@@ -117,14 +117,14 @@ test.describe("Case-study section navigation", () => {
     expect(contrastRatio(tokens.terminalAccent, tokens.terminal)).toBeGreaterThanOrEqual(4.5);
 
     const sectionNav = page.getByRole("navigation", { name: "Case study sections" });
-    await expect(sectionNav).toHaveCSS("background-color", "rgb(250, 250, 247)");
+    await expect(sectionNav).toHaveCSS("background-color", "rgb(248, 250, 255)");
     await expect(sectionNav.locator('a[href="#constraint"]:visible span').first()).toHaveCSS(
       "color",
-      "rgb(184, 58, 12)"
+      "rgb(32, 73, 213)"
     );
-    await expect(page.locator("[data-progress]")).toHaveCSS("background-color", "rgb(217, 72, 15)");
+    await expect(page.locator("[data-progress]")).toHaveCSS("background-color", "rgb(41, 85, 239)");
     const primaryAction = page.getByRole("link", { name: /live website/i }).first();
-    await expect(primaryAction).toHaveCSS("background-color", "rgb(184, 58, 12)");
-    await expect(primaryAction).toHaveCSS("color", "rgb(250, 250, 247)");
+    await expect(primaryAction).toHaveCSS("background-color", "rgb(32, 73, 213)");
+    await expect(primaryAction).toHaveCSS("color", "rgb(255, 255, 255)");
   });
 });

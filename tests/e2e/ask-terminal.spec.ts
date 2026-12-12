@@ -84,7 +84,7 @@ async function openAsk(page: Page) {
   await page.waitForFunction(() => document.documentElement.dataset.chatReady === "true");
   const trigger = page.locator("header").getByRole("button", { name: /ask/i });
   await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "arjun@portfolio — ask" });
+  const dialog = page.getByRole("dialog", { name: "Ask about Arjun" });
   await expect(dialog).toBeVisible();
   return { dialog, trigger };
 }
@@ -324,7 +324,7 @@ test.describe("Ask terminal", () => {
     const { dialog } = await openAsk(page);
     const input = dialog.getByRole("textbox", { name: "Ask a question about Arjun Varma" });
     await expect(input).toHaveCSS("font-size", "16px");
-    await expect(dialog.locator("[data-term-title]")).toHaveText("arjun@portfolio — ask");
+    await expect(dialog.locator("[data-term-title]")).toHaveText("Ask about Arjun");
     const touchTargets = dialog.locator(
       'button[aria-label="Close portfolio chat"], button[aria-label="Start a new conversation"], button[type="submit"], [aria-label="Suggested questions"] button'
     );

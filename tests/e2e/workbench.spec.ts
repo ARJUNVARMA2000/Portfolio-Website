@@ -39,10 +39,10 @@ test.describe("Portfolio gallery and recorded evidence", () => {
     for (const title of FEATURED_TITLES) {
       const article = articleFor(page, title);
       await expect(article.getByRole("figure", { name: `${title} preview`, exact: true })).toHaveCount(1);
+      await expect(article.locator(":scope > figure img")).toHaveAttribute("src", /images\/projects\/.+\.webp$/);
       await expect(article.locator("details.project-disclosure")).toHaveJSProperty("open", false);
       await expect(article.locator("details.project-disclosure > summary")).toContainText("Evidence & design");
     }
-    await expect(articleFor(page, "DEUCE Tennis Forecast").getByRole("img")).toHaveAttribute("alt", /forecast dashboard/);
     await expect(articleFor(page, "Airbnb Data Analyst Agent")).toContainText("Recorded output");
     await expect(articleFor(page, "ClaimReady")).toContainText("architecture");
     await expect(articleFor(page, "ClaimReady")).toContainText("Collaborative project");
@@ -62,6 +62,7 @@ test.describe("Portfolio gallery and recorded evidence", () => {
     const styleMatchup = deuce.getByRole("button", { name: /Style matchup/ });
     await expect(styleMatchup).toBeHidden();
     await expand(disclosure);
+    await expect(disclosure.getByRole("img", { name: /forecast dashboard/ })).toBeVisible();
     await styleMatchup.click();
     await expect(styleMatchup).toHaveAttribute("aria-pressed", "true");
     await expect(deuce.locator("output")).toContainText("Player-style features capture matchup effects");
@@ -164,7 +165,7 @@ test.describe("Portfolio gallery and recorded evidence", () => {
   test("retains resume evidence, complete role details, and skill context", async ({ page }) => {
     await openGallery(page);
     const experience = page.locator("#experience");
-    for (const text of ["Jun 2026 — present", "~500 of 10,000+ providers", "5.2x top-decile lift", "MLflow tracking", "real-world evidence modeling"]) {
+    for (const text of ["Jun 2026 – present", "~500 of 10,000+ providers", "5.2x top-decile lift", "MLflow tracking", "real-world evidence modeling"]) {
       await expect(experience).toContainText(text);
     }
     const roles = experience.locator("details");
@@ -316,6 +317,8 @@ test.describe("Portfolio gallery and recorded evidence", () => {
       const article = articleFor(page, title);
       await expect(article.getByRole("heading", { name: title, exact: true })).toBeVisible();
       await expand(article.locator("details.project-disclosure"));
+      const preview = article.locator("[data-project-preview] > div");
+      expect(await preview.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
       const dimensions = await page.evaluate(() => {
         const work = document.getElementById("work")!;
         return { document: document.documentElement.scrollWidth - document.documentElement.clientWidth, work: work.scrollWidth - work.clientWidth };
