@@ -295,7 +295,7 @@ The implemented checks include:
       "A production model that flags likely BTC patients ~45 days before claims data confirms them — scoring 250M patient-claims every month.",
     org: "ZS Associates — Fortune-500 oncology client",
     role: "Advanced Data Science Associate Consultant",
-    period: "2024 — 2025",
+    period: "2024 – 2025",
     status: "production",
     summary: {
       contribution: "Worked on the BTC early-detection system as an Advanced Data Science Associate Consultant at ZS, with the project team.",
