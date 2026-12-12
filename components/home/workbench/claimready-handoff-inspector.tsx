@@ -57,7 +57,7 @@ export function ClaimReadyHandoffInspector() {
         </span>
       </div>
 
-      <div className="grid min-w-0 flex-1 gap-5 pt-5 md:grid-cols-[minmax(170px,0.72fr)_minmax(0,1.28fr)]">
+      <div className="grid min-w-0 flex-1 gap-5 pt-5 xl:grid-cols-[minmax(170px,0.72fr)_minmax(0,1.28fr)]">
         <div role="group" aria-label="ClaimReady specialist agents" className="relative grid min-w-0 content-start gap-2">
           <span aria-hidden className="absolute bottom-7 left-[27px] top-7 w-px bg-line" />
           {STAGES.map((item, index) => {
@@ -83,8 +83,8 @@ export function ClaimReadyHandoffInspector() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0">
-                  <strong className="block truncate font-sans text-[13px] font-medium">{item.agent}</strong>
-                  <span className="block truncate font-mono text-[8px] uppercase tracking-[0.08em] text-muted">
+                  <strong className="block font-sans text-[13px] font-medium">{item.agent}</strong>
+                  <span className="block font-mono text-[8px] uppercase tracking-[0.08em] text-muted">
                     {item.role}
                   </span>
                 </span>
@@ -103,7 +103,7 @@ export function ClaimReadyHandoffInspector() {
               <span className="h-px min-w-6 flex-1 bg-accent" />
               <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted">adds to CaseFacts</span>
             </div>
-            <h4 className="mt-4 font-serif text-2xl leading-tight text-ink">{stage.agent}</h4>
+            <h4 className="mt-4 font-display text-2xl leading-tight text-ink">{stage.agent}</h4>
             <p className="mt-2 text-sm leading-relaxed text-muted">{stage.detail}</p>
             <div className="mt-4 border-l-2 border-accent bg-surface px-3 py-2">
               <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted">evidence / tool</span>

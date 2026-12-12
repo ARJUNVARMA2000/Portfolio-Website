@@ -11,7 +11,7 @@ export function BtcIndexWindow() {
 
   return (
     <div className="flex min-h-[410px] flex-col bg-surface p-4 sm:p-5">
-      <div className="flex items-start justify-between gap-5 border-b border-line pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">evaluation window</p>
           <p className="mt-1 max-w-[45ch] text-sm leading-relaxed text-ink">
@@ -27,15 +27,15 @@ export function BtcIndexWindow() {
         <div aria-hidden className="dot-grid absolute inset-0 opacity-45" />
         <div className="relative pt-8">
           <div className="relative h-32 border-y border-line bg-surface/80">
-            <div className="absolute inset-y-0 left-0 border-t-4 border-ink bg-ink/[0.035] transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${historyWidth}%` }}>
-              <span className="absolute left-3 top-4 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">available history</span>
+            <div className="absolute inset-y-0 left-0 border-t-4 border-ink bg-slate-100 transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${historyWidth}%` }}>
+              <span className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap font-mono [writing-mode:vertical-rl] text-[9px] uppercase tracking-[0.1em] text-muted">available history</span>
             </div>
-            <div className="absolute inset-y-0 border-t-4 border-accent bg-accent/10 transition-[left] duration-200 motion-reduce:transition-none" style={{ left: `${historyWidth}%`, width: `${MASK_WIDTH}%` }}>
-              <span className="absolute inset-x-1 top-4 text-center font-mono text-[9px] uppercase tracking-[0.08em] text-accent-text">45 days masked</span>
-              <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(135deg,transparent,transparent_6px,rgba(217,72,15,0.08)_6px,rgba(217,72,15,0.08)_7px)]" />
+            <div className="absolute inset-y-0 border-t-4 border-accent bg-accent-soft transition-[left] duration-200 motion-reduce:transition-none" style={{ left: `${historyWidth}%`, width: `${MASK_WIDTH}%` }}>
+              <span className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap font-mono [writing-mode:vertical-rl] text-[9px] uppercase tracking-[0.08em] text-accent-text">45 days masked</span>
+              <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(135deg,transparent,transparent_6px,var(--accent-soft)_6px,var(--accent-soft)_7px)]" />
             </div>
-            <div className="absolute inset-y-0 border-t-4 border-muted bg-muted/[0.06] transition-[left] duration-200 motion-reduce:transition-none" style={{ left: `${indexPosition}%`, width: `${TARGET_WIDTH}%` }}>
-              <span className="absolute inset-x-1 top-4 text-center font-mono text-[9px] uppercase tracking-[0.08em] text-muted">next 30 days</span>
+            <div className="absolute inset-y-0 border-t-4 border-muted bg-slate-100 transition-[left] duration-200 motion-reduce:transition-none" style={{ left: `${indexPosition}%`, width: `${TARGET_WIDTH}%` }}>
+              <span className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap font-mono [writing-mode:vertical-rl] text-[9px] uppercase tracking-[0.08em] text-muted">next 30 days</span>
             </div>
             <div
               data-testid="btc-index-marker"
@@ -57,7 +57,7 @@ export function BtcIndexWindow() {
               value={indexPosition}
               onChange={(event) => setIndexPosition(Number(event.currentTarget.value))}
               aria-valuetext="The 45 days immediately before this index are masked; the next 30 days are the prediction target"
-              className="mt-3 block h-11 w-full cursor-ew-resize accent-[#d9480f]"
+              className="mt-3 block h-11 w-full cursor-ew-resize accent-accent"
             />
           </label>
         </div>
