@@ -61,18 +61,18 @@ export const PROJECT_CATALOG: CatalogProject[] = [
   fromCaseStudy(
     "deuce-tennis-forecast",
     "Forecasting",
-    "Calibrated tennis forecasts, player analysis, and tournament simulations for ATP and WTA, with a daily modeling pipeline.",
+    "Predicts ATP and WTA match outcomes, compares player styles and simulates tournaments using a model retrained daily.",
     true
   ),
   fromCaseStudy(
     "airbnb-data-analyst-agent",
     "Agents",
-    "A question becomes validated SQL, a chart, and a cited answer, with failed queries and their corrections visible in the trace.",
+    "Answers questions about New York listings with SQL, charts and citations. Replay a query to see how the agent corrects its mistakes.",
     true
   ),
   fromIndex(
     "claimready",
-    "A planner and four specialists turn contracts, invoices, emails, and screenshots into structured NYC small-claims packets.",
+    "A planner and four specialists turn contracts, invoices, emails and screenshots into structured NYC small-claims packets.",
     {
       featured: true,
       contribution: "Collaborative project",
@@ -110,7 +110,7 @@ export const PROJECT_CATALOG: CatalogProject[] = [
   fromCaseStudy(
     "btc-early-detection",
     "Production ML",
-    "A production cancer-detection model built around delayed claims, leakage-safe evaluation, and interpretable patient scores.",
+    "Flags patients at risk of biliary tract cancer using insurance claims that arrive 45 days late.",
     true
   ),
   fromCaseStudy(

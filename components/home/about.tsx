@@ -1,53 +1,63 @@
 import Link from "next/link";
+import Image from "next/image";
 import { EDUCATION } from "@/content/site";
 import { SKILLS } from "@/content/skills";
 import { Section } from "@/components/section";
+import { Icon } from "@/components/icons";
 
 const CAPABILITIES = [
-  { title: "Forecasting & evaluation", detail: "Chronological backtests, calibration, and uncertainty.", project: "DEUCE Tennis Forecast", href: "/work/deuce-tennis-forecast#evidence" },
-  { title: "Agent workflows", detail: "Typed tools, validation, and recovery from failed queries.", project: "Airbnb Data Analyst Agent", href: "/work/airbnb-data-analyst-agent#trace" },
-  { title: "Production ML", detail: "Claims pipelines, leakage controls, and interpretable models.", project: "BTC Early Detection", href: "/work/btc-early-detection" },
-  { title: "Retrieval & citations", detail: "Scoped retrieval and answers grounded in source documents.", project: "Filing Intelligence RAG", href: "/work/filing-intelligence-rag" },
+  { title: "Forecasting & evaluation", project: "DEUCE Tennis Forecast", href: "/work/deuce-tennis-forecast#evidence" },
+  { title: "Agent workflows", project: "Airbnb Data Analyst Agent", href: "/work/airbnb-data-analyst-agent#trace" },
+  { title: "Production ML", project: "BTC Early Detection", href: "/work/btc-early-detection" },
+  { title: "Retrieval & citations", project: "Filing Intelligence RAG", href: "/work/filing-intelligence-rag" },
 ];
 
 export function About() {
   return (
-    <Section id="about" index="05" label="About">
-      <p className="max-w-[62ch] text-lg leading-relaxed text-muted">
-        My work spans forecasting, experimentation, healthcare analytics, and agent workflows.
-        I build the data pipelines, evaluation, and interfaces around the model.
-      </p>
-      <div className="mt-7 grid gap-x-7 gap-y-5 sm:grid-cols-2">
-        {CAPABILITIES.map((capability) => (
-          <div key={capability.title} className="border-t border-line pt-4">
-            <h3 className="text-base font-medium">{capability.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{capability.detail}</p>
-            <Link href={capability.href} className="mt-1 inline-flex min-h-11 items-center text-xs text-accent-text underline decoration-line underline-offset-4">{capability.project} →</Link>
+    <Section id="about" label="About me">
+      <div className="grid gap-8 md:grid-cols-[28%_1fr] md:gap-12">
+        <Image src="/images/profile.png" alt="Arjun Varma" width={1024} height={1536} sizes="(min-width: 768px) 332px, 156px"
+          className="aspect-square w-[156px] rounded-2xl object-cover object-[50%_20%] md:aspect-[4/5] md:w-full" />
+        <div>
+          <p className="max-w-[54ch] text-[21px] leading-snug sm:text-[25px]">
+            I spent three years at ZS in Pune before moving to New York for my master’s at Columbia.
+            Outside work, I follow tennis and football closely enough to build forecasting models for both.
+          </p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {EDUCATION.map(({ school, period, degree, note }) => (
+              <div key={school}>
+                <h3 className="font-display text-lg font-semibold tracking-[-0.03em]">{school}</h3>
+                <p className="mt-1">{degree}</p>
+                <p className="mt-1 text-sm text-muted">{period}</p>
+                <p className="mt-2 text-[15px] leading-snug text-muted">{note}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <details className="experience-detail mt-5 border-y border-line">
-        <summary className="flex min-h-12 cursor-pointer items-center justify-between py-3 text-sm">
-          All skills <span aria-hidden className="disclosure-icon font-mono text-accent-text">+</span>
-        </summary>
-        <dl className="grid gap-5 pb-6 sm:grid-cols-2">
-          {Object.entries(SKILLS).map(([category, skills]) => (
-            <div key={category}>
-              <dt className="mb-2 text-sm font-medium">{category}</dt>
-              <dd className="text-sm leading-relaxed text-muted">{skills.join(" · ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        {EDUCATION.map((education) => (
-          <div key={education.school}>
-            <h3 className="font-serif text-xl">{education.school}</h3>
-            <p className="mt-1 text-sm">{education.degree}</p>
-            <p className="mt-2 font-mono text-[11px] text-muted">{education.period}</p>
-            <p className="mt-2 text-xs leading-relaxed text-muted">{education.note}</p>
+          <div className="mt-8 grid gap-x-6 sm:grid-cols-2">
+            {CAPABILITIES.map(({ title, href, project }) => (
+              <Link key={href} href={href} className="group flex items-center justify-between gap-2 border-t border-line py-4">
+                <div>
+                  <h3 className="font-display text-[15px] font-medium">{title}</h3>
+                  <p className="mt-1 text-[15px] text-muted group-hover:text-accent-text">{project}</p>
+                </div>
+                <span className="text-accent-text transition-transform group-hover:translate-x-1"><Icon name="right" /></span>
+              </Link>
+            ))}
           </div>
-        ))}
+          <details className="experience-detail border-y border-line">
+            <summary className="flex min-h-14 cursor-pointer items-center justify-between font-display text-[15px] font-medium">
+              All skills <span aria-hidden className="disclosure-icon text-xl text-accent-text">+</span>
+            </summary>
+            <dl className="grid gap-5 pb-6 sm:grid-cols-2">
+              {Object.entries(SKILLS).map(([category, skills]) => (
+                <div key={category}>
+                  <dt className="mb-2 font-display text-sm font-medium">{category}</dt>
+                  <dd className="text-[15px] leading-relaxed text-muted">{skills.join(" · ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </div>
       </div>
     </Section>
   );

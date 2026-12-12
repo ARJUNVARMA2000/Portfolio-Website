@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import type { ProjectCategory } from "@/content/projects";
 import type { CatalogProject } from "@/content/project-catalog";
 import { ProjectActions } from "@/components/project-actions";
-import { ScrambleLabel } from "@/components/motion/scramble";
+import { Icon } from "@/components/icons";
 
 type Filter = "All" | ProjectCategory;
 type Indicator = { x: number; y: number; width: number; height: number };
@@ -15,7 +15,7 @@ const clientHydrated = () => true;
 const serverHydrated = () => false;
 
 function searchableText(project: CatalogProject) {
-  return [project.slug, project.title, project.year, project.category, project.oneLiner, project.contribution, ...project.tech]
+  return [project.slug, project.title, project.year, project.category, project.description, project.oneLiner, project.contribution, ...project.tech]
     .join(" ")
     .toLocaleLowerCase();
 }
@@ -78,20 +78,20 @@ export function ProjectExplorer({ projects }: { projects: CatalogProject[] }) {
   return (
     <div data-project-explorer>
       {enhanced && (
-        <div className="mb-8 border border-line bg-surface p-3 sm:p-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-3">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="horizontal-scroll min-w-0 overflow-x-auto pb-1 sm:pb-0">
               <div
                 ref={filtersRef}
                 role="group"
                 aria-label="Filter projects"
-                className="relative flex w-max min-w-full gap-1 border border-line bg-bg p-1 sm:min-w-0"
+                className="relative flex w-max gap-1 p-1"
               >
                 <span
                   aria-hidden
                   data-filter-indicator
                   style={indicatorStyle}
-                  className={`pointer-events-none absolute left-0 top-0 bg-ink transition-[transform,width,height,opacity] duration-300 ease-out ${indicator ? "opacity-100" : "opacity-0"}`}
+                  className={`pointer-events-none absolute left-0 top-0 rounded-full bg-ink transition-[transform,width,height,opacity] duration-300 ease-out ${indicator ? "opacity-100" : "opacity-0"}`}
                 />
                 {filters.map((filter) => {
                   const active = filter === activeFilter;
@@ -103,7 +103,7 @@ export function ProjectExplorer({ projects }: { projects: CatalogProject[] }) {
                       aria-pressed={active}
                       aria-controls="project-results"
                       onClick={() => setActiveFilter(filter)}
-                      className={`relative z-10 min-h-11 whitespace-nowrap px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${active ? (indicator ? "text-bg" : "text-ink") : "text-muted hover:text-ink"}`}
+                      className={`relative z-10 min-h-11 whitespace-nowrap rounded-full px-4 py-2 font-display text-[13px] font-medium transition-colors ${active ? (indicator ? "text-bg" : "text-ink") : "text-muted hover:text-ink"}`}
                     >
                       {filter}
                     </button>
@@ -112,10 +112,11 @@ export function ProjectExplorer({ projects }: { projects: CatalogProject[] }) {
               </div>
             </div>
 
-            <div className="relative shrink-0 sm:w-[220px]">
+            <div className="relative shrink-0 lg:w-[235px]">
               <label htmlFor="project-search" className="sr-only">
                 Search projects
               </label>
+              <span className="absolute left-4 top-3.5 text-muted"><Icon name="search" size={17} /></span>
               <input
                 id="project-search"
                 type="search"
@@ -123,7 +124,7 @@ export function ProjectExplorer({ projects }: { projects: CatalogProject[] }) {
                 onChange={(event) => setQuery(event.target.value)}
                 aria-controls="project-results"
                 placeholder="Search projects"
-                className="min-h-11 w-full border border-line bg-bg px-3 py-2 pr-16 font-mono text-base text-ink outline-none transition-colors placeholder:text-muted focus:border-accent sm:text-[12px]"
+                className="min-h-11 w-full rounded-full border border-line bg-surface py-2 pl-11 pr-16 text-base text-ink placeholder:text-muted focus:border-accent [&::-webkit-search-cancel-button]:hidden"
               />
               {query ? (
                 <button
@@ -137,7 +138,7 @@ export function ProjectExplorer({ projects }: { projects: CatalogProject[] }) {
               ) : null}
             </div>
           </div>
-          <p role="status" aria-live="polite" aria-atomic="true" className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+          <p role="status" aria-live="polite" aria-atomic="true" className="mt-3 text-sm text-muted">
             {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
           </p>
         </div>
@@ -149,24 +150,26 @@ export function ProjectExplorer({ projects }: { projects: CatalogProject[] }) {
             key={project.slug}
             data-row
             data-project-slug={project.slug}
-            className="group grid grid-cols-1 gap-x-7 gap-y-3 border-t border-line py-6 last:border-b md:grid-cols-[190px_minmax(0,1fr)] xl:grid-cols-[210px_minmax(0,1fr)_250px]"
+            className="grid grid-cols-1 gap-x-7 gap-y-2 border-t border-line py-6 last:border-b md:grid-cols-[minmax(0,26%)_minmax(0,1fr)] xl:grid-cols-[minmax(0,24%)_minmax(0,1fr)_312px]"
           >
             <div>
-              <h3 className="inline font-mono text-[13px] font-medium text-ink">{project.title}</h3>
-              <ScrambleLabel
-                text={String(project.year)}
-                className="ml-3 font-mono text-[11px] tabular-nums text-muted"
-              />
-              <span className="mt-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text">
-                {project.category}
-              </span>
+              <h3 className="font-display text-[19px] font-semibold leading-tight tracking-[-0.035em]">{project.title}</h3>
+              <p className="mt-1 text-sm text-muted"><span className="font-medium text-accent-text">{project.category}</span> · {project.year}</p>
             </div>
             <div>
-              <p className="font-sans text-[0.875rem] leading-relaxed text-muted">{project.oneLiner}</p>
-              {project.contribution && (
-                <p className="mt-2 font-sans text-[13px] leading-relaxed text-ink">{project.contribution}</p>
+              <p className="text-base leading-snug text-muted">{project.description}</p>
+              {project.oneLiner !== project.description && (
+                <details className="experience-detail mt-1">
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-display text-[13px] font-medium text-accent-text">
+                    Project details <span aria-hidden className="disclosure-icon text-lg">+</span>
+                  </summary>
+                  <p className="mb-2 text-base leading-relaxed text-muted">{project.oneLiner}</p>
+                </details>
               )}
-              <p className="mt-2 font-mono text-[11px] leading-relaxed tracking-[0.02em] text-muted">
+              {project.contribution && (
+                <p className="mt-2 font-sans text-sm leading-relaxed text-ink">{project.contribution}</p>
+              )}
+              <p className="mt-1 text-sm leading-relaxed text-muted">
                 {project.tech.join(" · ")}
               </p>
             </div>
@@ -176,7 +179,7 @@ export function ProjectExplorer({ projects }: { projects: CatalogProject[] }) {
               caseStudyHref={project.caseStudy}
               unavailableNote={project.unavailableNote}
               compact
-              className="md:col-start-2 xl:col-start-auto"
+              className="md:col-start-2 xl:col-start-auto xl:justify-self-end"
             />
           </li>
         ))}

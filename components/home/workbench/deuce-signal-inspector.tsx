@@ -31,7 +31,7 @@ export function DeuceSignalInspector() {
 
   return (
     <div className="flex min-h-[440px] flex-col bg-surface p-4 sm:p-6">
-      <div className="flex items-start justify-between gap-5 border-b border-line pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">forecast inputs</p>
           <p className="mt-1 max-w-[42ch] text-sm leading-relaxed text-ink">
@@ -43,7 +43,7 @@ export function DeuceSignalInspector() {
         </span>
       </div>
 
-      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] flex-1 gap-5 pt-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.15fr)]">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] flex-1 gap-5 pt-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.15fr)]">
         <div role="group" aria-label="Forecast signals" className="grid min-w-0 content-start gap-2">
           {SIGNALS.map((item, index) => {
             const active = index === selected;
@@ -64,7 +64,7 @@ export function DeuceSignalInspector() {
                 </span>
                 <span className="min-w-0">
                   <strong className="block font-sans text-sm font-medium">{item.label}</strong>
-                  <span className="block truncate font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
+                  <span className="block font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
                     {item.short}
                   </span>
                 </span>
@@ -79,7 +79,7 @@ export function DeuceSignalInspector() {
           })}
         </div>
 
-        <div className="relative flex min-h-[260px] min-w-0 flex-col border border-line bg-bg p-4 sm:p-5">
+        <div className="relative flex [container-type:inline-size] min-h-[260px] min-w-0 flex-col border border-line bg-bg p-4 sm:p-5">
           <div aria-hidden className="dot-grid absolute inset-0 opacity-50" />
           <div className="relative">
             <div className="flex items-center gap-3">
@@ -90,20 +90,20 @@ export function DeuceSignalInspector() {
               <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-accent-text">selected signal</span>
             </div>
             <output aria-live="polite" className="mt-5 block">
-              <span className="font-serif text-2xl leading-tight text-ink">{signal.label}</span>
+              <span className="font-display text-2xl leading-tight text-ink">{signal.label}</span>
               <p className="mt-2 text-sm leading-relaxed text-muted">{signal.detail}</p>
             </output>
           </div>
 
-          <div className="relative mt-auto grid min-w-0 grid-cols-1 items-center gap-2 pt-6 sm:grid-cols-[1fr_auto_1fr]">
+          <div className="forecast-output relative mt-auto grid min-w-0 items-center gap-2 pt-6">
             <div className="border border-ink bg-surface p-3 text-center">
               <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">model</span>
-              <strong className="mt-1 block font-serif text-lg font-medium text-ink">XGBoost</strong>
+              <strong className="mt-1 block font-display text-lg font-medium text-ink">XGBoost</strong>
             </div>
-            <span aria-hidden className="justify-self-center font-mono text-accent-text max-sm:rotate-90">→</span>
+            <span aria-hidden className="justify-self-center font-mono text-accent-text">→</span>
             <div className="border border-accent bg-accent-soft p-3 text-center">
               <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-accent-text">calibrated</span>
-              <strong className="mt-1 block font-serif text-lg font-medium text-ink">win probability</strong>
+              <strong className="mt-1 block font-display text-lg font-medium text-ink">win probability</strong>
             </div>
           </div>
           <p className="relative mt-2 text-right font-mono text-[9px] uppercase tracking-[0.1em] text-muted">

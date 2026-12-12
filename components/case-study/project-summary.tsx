@@ -8,11 +8,11 @@ export function ProjectSummary({ summary }: { summary: CaseStudySummary }) {
     ["Current limitation", summary.limitation],
   ];
   return (
-    <dl data-case-summary className="mb-9 grid gap-x-8 gap-y-5 border-y border-line py-6 sm:grid-cols-2">
+    <dl data-case-summary className="mb-12 grid gap-x-12 gap-y-7 sm:grid-cols-2">
       {entries.map(([label, value]) => (
         <div key={label}>
-          <dt className="font-mono text-[11px] text-accent-text">{label}</dt>
-          <dd className="mt-2 text-[0.9375rem] leading-relaxed text-ink">{value}</dd>
+          <dt className="font-display text-lg font-semibold tracking-[-0.03em]">{label}</dt>
+          <dd className="mt-2 text-[17px] leading-snug text-muted">{value}</dd>
         </div>
       ))}
     </dl>

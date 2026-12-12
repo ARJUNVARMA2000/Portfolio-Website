@@ -8,7 +8,7 @@ export function AskProjectButton() {
         event.currentTarget.focus();
         window.dispatchEvent(new Event("open-ask"));
       }}
-      className="shrink-0 border border-ink px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent-text hover:bg-accent-text hover:text-bg"
+      className="min-h-11 shrink-0 rounded-full bg-ink px-5 font-display text-sm font-medium text-white transition-colors hover:bg-accent-text"
     >
       Ask about this project
     </button>

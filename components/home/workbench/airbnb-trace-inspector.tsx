@@ -40,8 +40,8 @@ export function AirbnbTraceInspector({ steps }: { steps: PreviewStep[] }) {
         </span>
       </div>
 
-      <div className="grid min-w-0 flex-1 md:grid-cols-[190px_minmax(0,1fr)]">
-        <ol className="relative border-b border-term-line p-3 md:border-b-0 md:border-r">
+      <div className="grid min-w-0 flex-1 xl:grid-cols-[190px_minmax(0,1fr)]">
+        <ol className="relative border-b border-term-line p-3 xl:border-b-0 xl:border-r">
           <span aria-hidden className="absolute bottom-7 left-[27px] top-7 w-px bg-term-line" />
           {steps.map((step, index) => {
             const selected = index === active;

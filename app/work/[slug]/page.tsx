@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/work/${cs.slug}` },
     openGraph: {
       type: "article",
-      title: `${cs.title} — Arjun Varma`,
+      title: `${cs.title} | Arjun Varma`,
       description: cs.subtitle,
       url: `${SITE.url}/work/${cs.slug}`,
     },
@@ -49,7 +49,7 @@ export default async function CaseStudyPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema).replace(/</g, "\\u003c") }}
       />
-      <CaseStudyArticle cs={cs} />
+      <main><CaseStudyArticle cs={cs} /></main>
     </>
   );
 }

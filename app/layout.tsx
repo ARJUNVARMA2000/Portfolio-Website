@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Familjen_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/nav";
@@ -8,31 +8,30 @@ import { ChatMount } from "@/components/chat/chat-mount";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SITE } from "@/content/site";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-serif",
-  display: "swap",
+const display = localFont({
+  src: "./fonts/geist-latin.woff2",
+  weight: "100 900",
+  variable: "--font-display",
 });
 
-const grotesk = Familjen_Grotesk({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/source-sans-3-latin.woff2",
+  weight: "200 900",
   variable: "--font-sans",
-  display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
+  weight: "100 900",
   variable: "--font-mono",
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: "%s — Arjun Varma",
+    template: "%s | Arjun Varma",
   },
   description: SITE.description,
   alternates: { canonical: "/" },
@@ -85,19 +84,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${grotesk.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <meta name="theme-color" content="#fafaf7" />
+        <meta name="theme-color" content="#ffffff" />
       </head>
-      <body className="bg-bg font-sans text-ink antialiased">
+      <body className="bg-surface font-sans text-ink antialiased">
         <SmoothScroll>
           <Nav />
           {children}
           <Footer />
         </SmoothScroll>
         <ChatMount />
-        <div aria-hidden className="grain" />
         <Analytics />
       </body>
     </html>

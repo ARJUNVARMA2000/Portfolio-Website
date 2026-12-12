@@ -1,6 +1,6 @@
 # Arjun Varma — Portfolio
 
-The source for [arjun-varma.com](https://arjun-varma.com): an editorial portfolio for my data science, machine learning, forecasting, and agentic-systems work.
+The source for [arjun-varma.com](https://arjun-varma.com): a portfolio of my data science, machine learning and forecasting projects.
 
 [Live site](https://arjun-varma.com) · [LinkedIn](https://www.linkedin.com/in/varma-arjun/) · [GitHub](https://github.com/ARJUNVARMA2000)
 
@@ -44,7 +44,7 @@ Open `http://localhost:3000`.
 
 Development and production builds explicitly use Next's supported Webpack compiler,
 which avoids Turbopack's child-process port restrictions in sandboxed workspaces.
-The existing Google Fonts are downloaded at build time and self-hosted in the output.
+Geist, Geist Mono and Source Sans 3 are self-hosted from `app/fonts` with their OFL license. The point cloud is drawn locally and pauses offscreen or when the tab is hidden. Reduced motion starts with a still frame.
 
 The portfolio works without chat credentials. To enable chat, set:
 

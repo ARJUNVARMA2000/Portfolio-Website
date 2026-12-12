@@ -55,7 +55,7 @@ export const PROJECT_INDEX: IndexProject[] = [
     year: "2026",
     category: "LLM products",
     oneLiner:
-      "Live classroom theme extraction — students answer via QR, an LLM clusters responses into themed cards every 10s over SSE, with a 5-model fallback chain.",
+      "Live classroom theme extraction – students answer via QR, an LLM clusters responses into themed cards every 10s over SSE, with a 5-model fallback chain.",
     tech: ["FastAPI", "React", "SSE", "OpenRouter"],
     live: "https://themepulse-production.up.railway.app/",
     repo: "https://github.com/ARJUNVARMA2000/ClassPulse",
