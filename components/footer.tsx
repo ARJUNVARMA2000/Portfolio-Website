@@ -1,19 +1,24 @@
 import { SITE } from "@/content/site";
-import { SplitReveal } from "@/components/motion/split-reveal";
+import { Icon, Monogram } from "@/components/icons";
 
 export function Footer() {
   return (
-    <footer id="contact" className="border-t border-line">
-      <div className="mx-auto max-w-wrap px-5 py-10 sm:px-8 sm:py-14">
-        <p className="font-mono text-[11px] text-accent-text">{SITE.availability}</p>
-        <SplitReveal as="h2" type="words" className="mt-4 font-serif text-[clamp(2.3rem,5vw,3.5rem)] leading-tight tracking-[-0.02em]">Let’s talk.</SplitReveal>
-        <a href={"mailto:" + SITE.email} className="u-line mt-4 inline-flex min-h-11 items-center break-all font-mono text-[clamp(1rem,3vw,1.5rem)]">{SITE.email}</a>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
-          <p className="text-xs text-muted">Arjun Varma · New York</p>
-          <div className="flex gap-5 font-mono text-[11px]">
-            <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="u-line inline-flex min-h-11 items-center">GitHub ↗</a>
-            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="u-line inline-flex min-h-11 items-center">LinkedIn ↗</a>
-            <a href={SITE.resume} target="_blank" rel="noopener noreferrer" className="u-line inline-flex min-h-11 items-center">Resume ↗</a>
+    <footer id="contact" className="bg-ink text-white">
+      <div className="mx-auto max-w-wrap px-5 pb-7 pt-14 sm:px-8 sm:pt-20">
+        <h2 className="font-display text-lg font-medium text-accent-term">Get in touch</h2>
+        <a href={`mailto:${SITE.email}`} className="group mt-4 inline-flex min-h-11 items-center gap-3 font-display text-[clamp(1.4rem,6.4vw,4.75rem)] font-medium leading-tight tracking-[-0.065em] transition-colors hover:text-accent-term">
+          {SITE.email}
+          <span className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 [&_svg]:size-[0.78em]"><Icon name="upRight" /></span>
+        </a>
+        <p className="mt-4 text-base text-term-muted">{SITE.availability}</p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-white/15 pt-5">
+          <div className="flex items-center gap-4 font-display text-sm"><Monogram /> {SITE.name}</div>
+          <div className="flex gap-5 font-display text-sm">
+            {[["GitHub", SITE.github], ["LinkedIn", SITE.linkedin], ["Resume", SITE.resume]].map(([label, href]) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 transition-colors hover:text-accent-term">
+                {label} <Icon name="upRight" size={15} />
+              </a>
+            ))}
           </div>
         </div>
       </div>

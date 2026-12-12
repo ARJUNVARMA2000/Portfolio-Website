@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "./icons";
 
 type ProjectActionsProps = {
   liveHref?: string;
@@ -8,8 +9,7 @@ type ProjectActionsProps = {
   statusNote?: string;
   unavailableNote?: string;
   compact?: boolean;
-  /** Reverse visual order at sm+ so the primary action pins to the right edge in right-aligned rows. */
-  reverse?: boolean;
+  linkCover?: boolean;
   className?: string;
 };
 
@@ -26,66 +26,40 @@ export function ProjectActions({
   statusNote,
   unavailableNote,
   compact = false,
-  reverse = false,
+  linkCover = false,
   className = "",
 }: ProjectActionsProps) {
-  const size = compact ? "min-h-11 px-3 text-[11px]" : "min-h-11 px-4 text-[11px]";
-  const base = `${size} inline-flex items-center justify-center gap-2 border font-mono uppercase tracking-[0.11em] no-underline transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5`;
+  const size = compact ? "text-[13px]" : "text-sm";
+  const base = `${size} inline-flex min-h-11 items-center justify-center gap-1.5 font-display font-medium no-underline transition-colors`;
+  const secondary = `${base} text-ink hover:text-accent-text`;
+  const primary = `${base} rounded-full bg-accent-text px-4 text-white hover:bg-ink`;
 
   return (
     <div className={className} data-project-actions>
-      <div className={`flex flex-wrap items-center gap-2.5 ${reverse ? "sm:flex-row-reverse" : ""}`}>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
         {liveHref && (
-          <a
-            href={liveHref}
-            {...externalLinkProps}
-            className={`${base} border-accent-text bg-accent-text text-bg hover:border-ink hover:bg-ink`}
-          >
-            <span
-              aria-hidden
-              className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_0_3px_var(--accent-glow)]"
-            />
-            Live website <span aria-hidden>↗</span>
+          <a href={liveHref} {...externalLinkProps} data-cover-link={linkCover && !caseStudyHref || undefined} className={compact ? `${base} text-accent-text hover:text-ink` : primary}>
+            Live website <Icon name="upRight" size={14} />
           </a>
         )}
         {githubHref && (
-          <a
-            href={githubHref}
-            {...externalLinkProps}
-            className={`${base} border-ink bg-surface text-ink hover:border-accent hover:text-accent-text`}
-          >
-            GitHub <span aria-hidden>↗</span>
+          <a href={githubHref} {...externalLinkProps} className={secondary}>
+            GitHub <Icon name="upRight" size={14} />
           </a>
         )}
         {caseStudyHref && (
-          <Link
-            href={caseStudyHref}
-            className={`${base} border-ink bg-surface text-ink hover:border-accent hover:text-accent-text`}
-          >
-            Case study <span aria-hidden>→</span>
+          <Link href={caseStudyHref} data-cover-link={linkCover || undefined} className={liveHref ? secondary : `${base} text-accent-text hover:text-ink`}>
+            Case study <Icon name="right" size={15} />
           </Link>
         )}
         {companyHref && (
-          <a
-            href={companyHref}
-            {...externalLinkProps}
-            className={`${base} border-ink bg-surface text-ink hover:border-accent hover:text-accent-text`}
-          >
-            Company website <span aria-hidden>↗</span>
+          <a href={companyHref} {...externalLinkProps} className={secondary}>
+            Company website <Icon name="upRight" size={14} />
           </a>
         )}
       </div>
-      {statusNote && (
-        <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted">
-          <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-          {statusNote}
-        </p>
-      )}
-      {unavailableNote && (
-        <p className="mt-3 text-xs leading-relaxed text-muted">
-          {unavailableNote}
-        </p>
-      )}
+      {statusNote && <p className="mt-3 text-sm text-muted">{statusNote}</p>}
+      {unavailableNote && <p className="mt-3 text-sm text-muted">{unavailableNote}</p>}
     </div>
   );
 }
