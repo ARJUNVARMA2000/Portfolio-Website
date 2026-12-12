@@ -5,7 +5,7 @@ import type { FormEvent, MouseEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "ai/react";
 import { usePathname } from "next/navigation";
-import { gsap, useGSAP, SCRAMBLE_CHARS } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { boundedChatHistory, CHAT_LIMITS, chatFailure, type ChatFailure } from "@/lib/chat-contract";
 
 const HOME_SUGGESTIONS = [
@@ -255,14 +255,6 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
             { autoAlpha: 0, scale: 0.97, y: 10 },
             { autoAlpha: 1, scale: 1, y: 0, duration: 0.35, ease: "power3.out" },
             "<0.05"
-          )
-          .to(
-            panel.querySelector("[data-term-title]"),
-            {
-              duration: 0.6,
-              scrambleText: { text: "arjun@portfolio — ask", chars: SCRAMBLE_CHARS, speed: 1 },
-            },
-            "<0.1"
           );
         const chips = panel.querySelectorAll("[data-chip]");
         if (chips.length) {
@@ -348,7 +340,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
     <div
       ref={backdropRef}
       data-lenis-prevent
-      className="fixed inset-0 z-50 grid place-items-center bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -357,19 +349,19 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className="grid max-h-[min(82dvh,720px)] w-[min(760px,calc(100vw-24px))] grid-rows-[auto_1fr_auto] overflow-hidden border border-term-line bg-term font-mono text-term-fg shadow-2xl"
+        className="grid max-h-[min(82dvh,720px)] w-[min(760px,calc(100vw-24px))] grid-rows-[auto_1fr_auto] overflow-hidden rounded-3xl border border-term-line bg-term font-sans text-term-fg shadow-2xl"
       >
         {/* header */}
-        <div className="flex items-center gap-2 border-b border-term-line px-3 py-2.5 text-[10px] uppercase tracking-[0.16em] text-term-muted sm:px-3.5">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-accent-display" />
+        <div className="flex items-center gap-2 border-b border-term-line px-3 py-3 font-display text-[13px] font-medium text-term-fg sm:px-6 sm:text-base">
+          <span className="hidden h-2 w-2 shrink-0 rounded-full bg-accent-term sm:block" />
           <span id="ask-terminal-title" data-term-title className="ml-1 min-w-0 flex-1 truncate">
-            arjun@portfolio — ask
+            Ask about Arjun
           </span>
           <button
             type="button"
             onClick={newConversation}
             disabled={isLoading || (messages.length === 0 && !failure)}
-            className="min-h-11 shrink-0 border border-term-line px-2 py-1 normal-case tracking-normal transition-colors hover:border-accent hover:text-term-fg disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0"
+            className="min-h-11 shrink-0 rounded-full border border-term-line px-2 text-xs py-1 normal-case tracking-normal transition-colors hover:border-accent hover:text-term-fg disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10"
             aria-label="Start a new conversation"
           >
             new chat
@@ -377,7 +369,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
           <button
             type="button"
             onClick={onClose}
-            className="min-h-11 shrink-0 border border-term-line px-2.5 py-1 normal-case tracking-normal transition-colors hover:border-accent hover:text-term-fg sm:min-h-0 sm:px-2"
+            className="min-h-11 shrink-0 rounded-full border border-term-line px-2.5 text-xs py-1 normal-case tracking-normal transition-colors hover:border-accent hover:text-term-fg sm:min-h-10 sm:px-2"
             aria-label="Close portfolio chat"
           >
             close <span aria-hidden>×</span>
@@ -388,10 +380,10 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
         <div
           ref={scrollRef}
           data-chat-transcript
-          className="overflow-y-auto px-3 py-3 text-[13px] leading-relaxed [overflow-wrap:anywhere] sm:px-4 sm:py-4"
+          className="overflow-y-auto px-4 py-5 text-base leading-relaxed [overflow-wrap:anywhere] sm:px-6 sm:py-6"
         >
           <p className="mb-2 text-term-muted">
-            Answers come from the case studies on this site — and cite them.
+            Ask about my experience or pick a question to explore the projects.
           </p>
           {messages.length === 0 && (
             <div role="group" aria-label="Suggested questions" className="mb-3 flex flex-wrap gap-2">
@@ -402,7 +394,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
                   type="button"
                   disabled={isLoading}
                   onClick={() => sendQuestion(s)}
-                  className="min-h-11 border border-term-line px-2.5 py-1.5 text-left text-[11px] text-term-muted transition-colors hover:border-accent hover:text-term-fg disabled:cursor-wait disabled:opacity-60 sm:min-h-0"
+                  className="min-h-11 rounded-xl border border-term-line bg-white/5 px-3 py-2 text-left text-[15px] text-term-fg transition-colors hover:border-accent hover:text-term-fg disabled:cursor-wait disabled:opacity-60 sm:min-h-10"
                 >
                   {s}
                 </button>
@@ -415,7 +407,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
               isLoading && index === messages.length - 1 && m.role === "assistant";
             const sources = m.role === "assistant" && !partialAssistant ? sourcesFor(m.content) : [];
             return (
-            <div key={m.id} data-chat-message={m.role} className="mb-3 whitespace-pre-wrap">
+            <div key={m.id} data-chat-message={m.role} className="mb-4 whitespace-pre-wrap data-[chat-message=user]:ml-auto data-[chat-message=user]:w-fit data-[chat-message=user]:rounded-2xl data-[chat-message=user]:bg-white/10 data-[chat-message=user]:px-4 data-[chat-message=user]:py-2">
               {m.role === "user" ? (
                 <span>
                   <span className="text-accent-term">❯</span> {m.content}
@@ -431,7 +423,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
                           key={source.href}
                           href={source.href}
                           onClick={(event) => handleInternalNavigate(event, source.href)}
-                          className="inline-flex min-h-11 items-center border border-term-line px-2 py-1 text-[10px] text-term-muted transition-colors hover:border-accent hover:text-term-fg sm:min-h-0"
+                          className="inline-flex min-h-11 items-center rounded-xl border border-term-line px-3 py-1 text-sm text-term-muted transition-colors hover:border-accent hover:text-term-fg sm:min-h-10"
                         >
                           {source.label}
                         </Link>
@@ -455,7 +447,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
                     data-chip
                     type="button"
                     onClick={() => sendQuestion(prompt)}
-                    className="min-h-11 border border-term-line px-2.5 py-1.5 text-left text-[11px] text-term-muted transition-colors hover:border-accent hover:text-term-fg sm:min-h-0"
+                    className="min-h-11 rounded-xl border border-term-line bg-white/5 px-3 py-2 text-left text-[15px] text-term-fg transition-colors hover:border-accent hover:text-term-fg sm:min-h-10"
                   >
                     {prompt}
                   </button>
@@ -471,7 +463,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
                   type="button"
                   disabled={isLoading}
                   onClick={() => { setFailure(null); void reload(); }}
-                  className="mt-2 min-h-11 border border-term-line px-2.5 py-1.5 text-[11px] text-term-muted transition-colors hover:border-accent hover:text-term-fg disabled:opacity-50 sm:min-h-0"
+                  className="mt-2 min-h-11 border border-term-line px-2.5 py-1.5 text-[11px] text-term-muted transition-colors hover:border-accent hover:text-term-fg disabled:opacity-50 sm:min-h-10"
                 >
                   Retry question
                 </button>
@@ -481,7 +473,7 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
         </div>
 
         {/* input */}
-        <form onSubmit={handleSubmit} className="border-t border-term-line px-3 py-2.5 sm:px-3.5">
+        <form onSubmit={handleSubmit} className="border-t border-term-line px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2 sm:gap-2.5">
           <span className="text-accent-term">❯</span>
           {input.length === 0 && <span aria-hidden className="caret-blink -mr-1" />}
@@ -505,19 +497,19 @@ export function AskTerminal({ open, onClose }: { open: boolean; onClose: () => v
             }}
             disabled={isLoading}
             enterKeyHint="send"
-            placeholder={isLoading ? "…" : "ask anything about Arjun"}
-            className="min-w-0 flex-1 bg-transparent text-base text-term-fg outline-none placeholder:text-term-muted sm:text-[13px]"
+            placeholder={isLoading ? "…" : "Ask a question"}
+            className="min-w-0 flex-1 bg-transparent text-base text-term-fg outline-none placeholder:text-term-muted sm:text-base"
           />
           <button
             type="submit"
             disabled={isLoading || input.trim().length === 0}
             aria-label="Send question"
-            className="min-h-11 shrink-0 border border-term-line px-2.5 py-1 text-[10px] text-term-muted transition-colors hover:border-accent hover:text-term-fg disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0 sm:px-2"
+            className="min-h-11 shrink-0 rounded-full border border-term-line bg-accent-text px-4 py-1 text-sm text-term-fg transition-colors hover:border-accent hover:text-term-fg disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10 sm:px-2"
           >
             send <span aria-hidden>↵</span>
           </button>
           </div>
-          <p id="ask-terminal-input-hint" aria-live="polite" className="mt-2 text-[10px] leading-relaxed text-term-muted">
+          <p id="ask-terminal-input-hint" aria-live="polite" className="mt-2 text-xs leading-relaxed text-term-muted">
             {inputNotice ?? (input.length >= CHAT_LIMITS.messageChars
               ? "2,000-character limit reached. Shorten the question to add more."
               : input.length >= 1_800
